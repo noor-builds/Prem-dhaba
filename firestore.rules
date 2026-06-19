@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for schema validation
+    function isValidReview(data) {
+      return data.keys.hasAll(['authorName', 'authorEmail', 'rating', 'comment', 'createdAt', 'userId'])
+          && data.authorName is string
+          && data.authorName.size() > 0
+          && data.authorName.size() <= 100
+          && data.authorEmail is string
+          && data.authorEmail.size() > 0
+          && data.authorEmail.size() <= 100
+          && data.authorEmail.matches('^.+@.+$')
+          && data.rating is int
+          && data.rating >= 1
+          && data.rating <= 5
+          && data.comment is string
+          && data.comment.size() >= 10
+          && data.comment.size() <= 5000
+          && data.createdAt is string
+          && data.userId is string
+          && (!('recommendedDishes' in data) || (data.recommendedDishes is string && data.recommendedDishes.size() <= 500));
+    }
+
+    // Rules for visitor reviews
+    match /reviews/{reviewId} {
+      // Reads are public so visitors can see other client ratings on the live feed
+      allow read: if true;
+
+      // Schema-validated creation is permitted so guests can write testimonies
+      allow create: if isValidReview(request.resource.data);
+
+      // Reviews cannot be updated or deleted once posted (immutability)
+      allow update, delete: if false;
+    }
+  }
+}

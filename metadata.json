@@ -1,0 +1,6 @@
+{
+  "name": "Prem Vaishnu Dhaba",
+  "description": "Professional business website for Prem Vaishnu Dhaba in Ludhiana, Punjab, featuring their authentic Indian menu, an interactive custom plate builder, and a customer review and ratings platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

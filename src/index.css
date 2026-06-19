@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600;700;805&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Bold Typography Saffron & Heritage Spice Palette */
+  --color-brand-cream: #FFFBF5;
+  --color-brand-spice: #8B4513;     /* rich heritage brown */
+  --color-brand-saffron: #F58220;   /* active saffron orange */
+  --color-brand-dark: #2A1B0E;      /* ultimate contrast dark tone */
+  --color-brand-gold: #D97706;      /* traditional warm gold */
+  --color-brand-charcoal: #2A1B0E;  /* align charcoal with dark tone for consistency */
+  --color-brand-rust: #8B4513;      /* link rust to spice */
+  --color-brand-terracotta: #F58220;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-cream);
+    color: var(--color-brand-dark);
+  }
+  
+  h1, h2, h3, .serif-accent {
+    font-family: var(--font-serif);
+    font-weight: 900;
+  }
+}
+
+/* Custom scrollbars for menus */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8E4D9;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D5D1C5;
+}

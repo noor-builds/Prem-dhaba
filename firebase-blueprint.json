@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "A customer review and rating for the restaurant",
+      "type": "object",
+      "properties": {
+        "authorName": {
+          "type": "string",
+          "description": "Name of the reviewer"
+        },
+        "authorEmail": {
+          "type": "string",
+          "description": "Email of the reviewer"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Rating out of 5"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Review comment"
+        },
+        "recommendedDishes": {
+          "type": "string",
+          "description": "Comma-separated list or custom descriptions of recommended dishes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who authored the review"
+        }
+      },
+      "required": ["authorName", "authorEmail", "rating", "comment", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of customer reviews"
+    }
+  }
+}
